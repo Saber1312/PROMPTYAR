@@ -1,0 +1,6 @@
+{
+  "name": "پرامپت‌یار",
+  "description": "Multilingual AI Prompt Engineering Studio transforming raw ideas into structured, destination-optimized prompts in English and Persian with Smart Interview, consent-based context memory, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

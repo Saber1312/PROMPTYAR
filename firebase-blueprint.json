@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated PROMPTYAR user profile and synced preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address (private to owner)." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL." },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "FA"] },
+        "themeMode": { "type": "string", "enum": ["LIGHT", "DARK"] },
+        "defaultOutputLanguage": { "type": "string", "enum": ["EN", "FA", "BILINGUAL"] },
+        "defaultWorkflowMode": { "type": "string", "enum": ["GUIDED", "FAST"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Workspace project grouping prompts and default context settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "primaryDomainId": { "type": "string" },
+        "defaultToolId": { "type": "string" },
+        "defaultContextProfileId": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "promptCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "primaryDomainId", "defaultToolId", "pinned", "promptCount", "createdAt", "updatedAt"]
+    },
+    "ContextProfile": {
+      "title": "ContextProfile",
+      "description": "Named consent-based memory profile containing reusable context items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "categoryLabel": { "type": "string" },
+        "description": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "categoryLabel", "archived", "createdAt", "updatedAt"]
+    },
+    "ContextItem": {
+      "title": "ContextItem",
+      "description": "Single reusable context record requiring explicit per-generation approval.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "profileId": { "type": "string" },
+        "itemType": {
+          "type": "string",
+          "enum": ["BRAND_GUIDELINE", "STYLE", "TECHNICAL_STANDARD", "AUDIENCE", "PROJECT_REQUIREMENT", "WRITING_PREFERENCE"]
+        },
+        "label": { "type": "string" },
+        "content": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "profileId", "itemType", "label", "content", "archived", "createdAt", "updatedAt"]
+    },
+    "PromptRecord": {
+      "title": "PromptRecord",
+      "description": "Saved engineered prompt metadata pointing to version history subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "rawIdea": { "type": "string" },
+        "domainId": { "type": "string" },
+        "subcategoryId": { "type": "string" },
+        "destinationToolId": { "type": "string" },
+        "detailLevel": { "type": "string", "enum": ["STANDARD", "ADVANCED", "PROFESSIONAL", "EXPERT"] },
+        "outputLanguage": { "type": "string", "enum": ["EN", "FA", "BILINGUAL"] },
+        "projectId": { "type": "string" },
+        "contextProfileId": { "type": "string" },
+        "activeVersionNumber": { "type": "integer" },
+        "qualityScore": { "type": "integer" },
+        "favorite": { "type": "boolean" },
+        "lastSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "rawIdea", "domainId", "subcategoryId", "destinationToolId", "detailLevel", "outputLanguage", "activeVersionNumber", "qualityScore", "favorite", "createdAt", "updatedAt"]
+    },
+    "PromptVersion": {
+      "title": "PromptVersion",
+      "description": "Immutable version snapshot of a generated or edited prompt with quality review.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "versionNumber": { "type": "integer" },
+        "promptEnglish": { "type": "string" },
+        "promptPersian": { "type": "string" },
+        "approvedContextIds": { "type": "array" },
+        "approvedContextLabels": { "type": "array" },
+        "assumptions": { "type": "array" },
+        "warnings": { "type": "array" },
+        "qualityScore": { "type": "integer" },
+        "dimensionScores": { "type": "object" },
+        "suggestions": { "type": "array" },
+        "providerId": { "type": "string" },
+        "modelId": { "type": "string" },
+        "workflowMode": { "type": "string", "enum": ["GUIDED", "FAST"] },
+        "stagesExecuted": { "type": "array" },
+        "editNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "versionNumber", "promptEnglish", "promptPersian", "approvedContextIds", "approvedContextLabels", "assumptions", "warnings", "qualityScore", "dimensionScores", "suggestions", "providerId", "modelId", "workflowMode", "stagesExecuted", "createdAt"]
+    },
+    "UserTemplate": {
+      "title": "UserTemplate",
+      "description": "User-owned editable and versioned prompt template.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "domainId": { "type": "string" },
+        "subcategoryId": { "type": "string" },
+        "destinationToolId": { "type": "string" },
+        "detailLevel": { "type": "string", "enum": ["STANDARD", "ADVANCED", "PROFESSIONAL", "EXPERT"] },
+        "outputLanguage": { "type": "string", "enum": ["EN", "FA", "BILINGUAL"] },
+        "templateText": { "type": "string" },
+        "tags": { "type": "array" },
+        "version": { "type": "integer" },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "domainId", "subcategoryId", "destinationToolId", "detailLevel", "outputLanguage", "templateText", "version", "favorite", "createdAt", "updatedAt"]
+    },
+    "UsageLog": {
+      "title": "UsageLog",
+      "description": "Non-sensitive usage and audit record (no raw prompt text stored).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "action": { "type": "string", "enum": ["INTERVIEW", "GENERATE", "REGENERATE", "EDIT_VERSION", "EXPORT", "DELETE_DATA"] },
+        "domainId": { "type": "string" },
+        "destinationToolId": { "type": "string" },
+        "providerId": { "type": "string" },
+        "modelId": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUCCESS", "ERROR"] },
+        "promptId": { "type": "string" },
+        "qualityScore": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "action", "domainId", "destinationToolId", "providerId", "modelId", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile and synced preferences isolated by owner UID."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "User projects organizing prompts."
+    },
+    "/users/{userId}/contextProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/ContextProfile" },
+      "description": "User consent-based context profiles."
+    },
+    "/users/{userId}/contextItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ContextItem" },
+      "description": "User reusable context items linked to a profileId."
+    },
+    "/users/{userId}/prompts/{promptId}": {
+      "schema": { "$ref": "#/entities/PromptRecord" },
+      "description": "User saved engineered prompts."
+    },
+    "/users/{userId}/prompts/{promptId}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/PromptVersion" },
+      "description": "Version snapshots of a saved prompt."
+    },
+    "/users/{userId}/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/UserTemplate" },
+      "description": "User custom and editable templates."
+    },
+    "/users/{userId}/usageLogs/{logId}": {
+      "schema": { "$ref": "#/entities/UsageLog" },
+      "description": "Non-sensitive usage and audit history."
+    }
+  }
+}
