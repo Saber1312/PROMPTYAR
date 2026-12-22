@@ -25,3 +25,4 @@ dependencyResolutionManagement {
 rootProject.name = "PROMPTYAR"
 
 include(":app")
+include(":desktopApp")
