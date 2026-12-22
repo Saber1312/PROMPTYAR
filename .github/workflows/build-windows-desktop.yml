@@ -1,0 +1,30 @@
+name: Build PROMPTYAR Windows Desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/promptyar-windows-desktop]
+    paths:
+      - 'desktopApp/**'
+      - 'settings.gradle.kts'
+      - '.github/workflows/build-windows-desktop.yml'
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build Windows installers
+        run: ./gradlew.bat :desktopApp:packageReleaseExe :desktopApp:packageReleaseMsi
+      - name: Upload Windows installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: PROMPTYAR-Windows-Installer
+          path: |
+            desktopApp/build/compose/binaries/main-release/exe/*.exe
+            desktopApp/build/compose/binaries/main-release/msi/*.msi
+          if-no-files-found: error
+          retention-days: 30
