@@ -20,9 +20,22 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - name: Build Windows installers
+        id: build
         shell: bash
-        run: ./gradlew :desktopApp:packageReleaseExe :desktopApp:packageReleaseMsi
+        run: ./gradlew :desktopApp:packageReleaseExe :desktopApp:packageReleaseMsi --stacktrace --info
+      - name: Upload Windows build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PROMPTYAR-Windows-Diagnostics
+          path: |
+            desktopApp/build/compose/logs/**
+            desktopApp/build/compose/tmp/**
+            build/reports/problems/**
+          if-no-files-found: warn
+          retention-days: 7
       - name: Upload Windows installers
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: PROMPTYAR-Windows-Installer
