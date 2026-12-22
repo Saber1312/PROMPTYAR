@@ -17,7 +17,7 @@ compose.desktop {
             targetFormats(org.jetbrains.compose.desktop.application.dsl.TargetFormat.Exe, org.jetbrains.compose.desktop.application.dsl.TargetFormat.Msi)
             packageName = "PROMPTYAR"
             packageVersion = "1.0.0"
-            description = "دستیار حرفه‌ای ساخت و مدیریت پرامپت"
+            description = "Professional prompt creation and management assistant"
             vendor = "PROMPTYAR"
         }
     }
