@@ -12,6 +12,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: feature/promptyar-windows-desktop
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
